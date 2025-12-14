@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Modifikasi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#DC2626', // Merah 600
+                        'secondary': '#FCA5A5', // Merah 300
+                        'bg-main': '#F3F4F6', // Abu-abu terang (untuk background body)
+                        'card-bg': '#FFFFFF', // Putih (untuk kalkulator card)
+                        'display-bg': '#E5E7EB', // Abu-abu sangat terang (untuk layar)
+                        'num-btn': '#D1D5DB', // Abu-abu muda (untuk tombol angka)
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* Menggunakan font Montserrat */
+        body {
+            font-family: 'Montserrat', sans-serif;
+        }
+        /* Efek klik tombol yang lebih baik */
+        .btn-calc {
+            transition: all 0.1s ease-in-out;
+        }
+        .btn-calc:active {
+            transform: scale(0.95);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body class="bg-bg-main text-gray-800 min-h-screen flex items-center justify-center p-4">
+
+    <div class="w-full max-w-sm bg-card-bg rounded-2xl shadow-xl p-6 space-y-4 border-t-8 border-primary">
+        
+        <div class="text-center pb-2">
+            <h1 class="text-2xl font-extrabold text-primary">CALCULATOR PRO</h1>
+            <p class="text-sm font-semibold text-gray-600">Oleh: Kadziya Abinaf Haura</p>
+            <p class="text-xs text-gray-500">NIM: 1710624120 </p>
+        </div>
+
+        <div>
+            <img id="statusImage" 
+                 src="https://placehold.co/400x80/DC2626/FFFFFF?text=Modifikasi+Kalkulator" 
+                 alt="Status Kalkulator"
+                 class="w-full rounded-lg transition-all duration-300 ease-in-out shadow-inner h-20 object-cover">
+        </div>
+
+        <div class="bg-display-bg rounded-lg p-4 shadow-inner">
+            <input type="text" id="display" 
+                   class="w-full bg-transparent text-right text-5xl font-extrabold text-gray-900 border-0 outline-none p-2" 
+                   readonly 
+                   placeholder="0">
+        </div>
+
+        <!-- Tata Letak Tombol (Grid 4x5) -->
+        <div class="grid grid-cols-4 gap-3">
+            <!-- Baris Tombol Kontrol (C, SQRT, %, /) -->
+            <!-- Tombol DEL diganti menjadi SQRT (Square Root / Akar Kuadrat) -->
+            <button data-value="C" class="btn-calc text-2xl font-bold bg-gray-500 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">C</button>
+            <button data-value="SQRT" class="btn-calc text-2xl font-bold bg-gray-500 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">$\sqrt{x}$</button>
+            <button data-value="%" class="btn-calc text-2xl font-bold bg-primary hover:bg-red-500 rounded-lg p-5 shadow-md text-white">%</button>
+            <button data-value="/" class="btn-calc text-2xl font-bold bg-primary hover:bg-red-500 rounded-lg p-5 shadow-md text-white">/</button>
+
+            <!-- Tombol Angka dan Operator -->
+            <button data-value="7" class="btn-calc text-2xl font-bold bg-num-btn hover:bg-gray-300 rounded-lg p-5 shadow-sm text-gray-800">7</button>
+            <button data-value="8" class="btn-calc text-2xl font-bold bg-num-btn hover:bg-gray-300 rounded-lg p-5 shadow-sm text-gray-800">8</button>
+            <button data-value="9" class="btn-calc text-2xl font-bold bg-num-btn hover:bg-gray-300 rounded-lg p-5 shadow-sm text-gray-800">9</button>
+            <button data-value="*" class="btn-calc text-2xl font-bold bg-primary hover:bg-red-500 rounded-lg p-5 shadow-md text-white">*</button>
+
+            <button data-value="4" class="btn-calc text-2xl font-bold bg-num-btn hover:bg-gray-300 rounded-lg p-5 shadow-sm text-gray-800">4</button>
+            <button data-value="5" class="btn-calc text-2xl font-bold bg-num-btn hover:bg-gray-300 rounded-lg p-5 shadow-sm text-gray-800">5</button>
+            <button data-value="6" class="btn-calc text-2xl font-bold bg-num-btn hover:bg-gray-300 rounded-lg p-5 shadow-sm text-gray-800">6</button>
+            <button data-value="-" class="btn-calc text-2xl font-bold bg-primary hover:bg-red-500 rounded-lg p-5 shadow-md text-white">-</button>
+
+            <button data-value="1" class="btn-calc text-2xl font-bold bg-num-btn hover:bg-gray-300 rounded-lg p-5 shadow-sm text-gray-800">1</button>
+            <button data-value="2" class="btn-calc text-2xl font-bold bg-num-btn hover:bg-gray-300 rounded-lg p-5 shadow-sm text-gray-800">2</button>
+            <button data-value="3" class="btn-calc text-2xl font-bold bg-num-btn hover:bg-gray-300 rounded-lg p-5 shadow-sm text-gray-800">3</button>
+            <button data-value="+" class="btn-calc text-2xl font-bold bg-primary hover:bg-red-500 rounded-lg p-5 shadow-md text-white">+</button>
+
+            <!-- Tombol Angka 0, Titik, dan Sama Dengan -->
+            <button data-value="0" class="btn-calc col-span-2 text-2xl font-bold bg-num-btn hover:bg-gray-300 rounded-lg p-5 shadow-sm text-gray-800">0</button>
+            <button data-value="." class="btn-calc text-2xl font-bold bg-num-btn hover:bg-gray-300 rounded-lg p-5 shadow-sm text-gray-800">.</button>
+            <button data-value="=" class="btn-calc text-2xl font-bold bg-green-600 hover:bg-green-700 rounded-lg p-5 shadow-md text-white">=</button>
+        </div>
+
+    <script src="script.js"></script>
+
+   
+</body>
+</html>
